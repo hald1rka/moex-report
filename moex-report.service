@@ -1,0 +1,19 @@
+[Unit]
+Description=MOEX report to Telegram
+Documentation=file:///opt/moex-report/README.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=moex
+Group=moex
+WorkingDirectory=/opt/moex-report
+EnvironmentFile=/etc/moex-report.env
+ExecStart=/usr/bin/python3 /opt/moex-report/moex_report.py
+TimeoutStartSec=300
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/moex-report
