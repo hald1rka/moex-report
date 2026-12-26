@@ -130,7 +130,7 @@ if ! systemctl start "$SERVICE_NAME"; then
 fi
 
 echo
-echo "ГОТОВО. Таймер включён: 12:00 и 19:00 по Москве, ежедневно."
+echo "ГОТОВО. Таймер включён: 12:00 и 19:00 по Москве, только в будни (пн–пт)."
 echo "Тестовый отчёт отправлен — проверьте Telegram."
 echo
 systemctl list-timers "$TIMER_NAME" --no-pager || true

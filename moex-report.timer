@@ -1,10 +1,11 @@
 [Unit]
-Description=MOEX report at 12:00 and 19:00 Moscow time
+Description=MOEX report on weekdays at 12:00 and 19:00 Moscow time
 
 [Timer]
 # Время указывается вместе с часовым поясом, поэтому часовой пояс VPS менять не нужно.
-OnCalendar=*-*-* 12:00:00 Europe/Moscow
-OnCalendar=*-*-* 19:00:00 Europe/Moscow
+# Mon..Fri — только будни, выходные пропускаются.
+OnCalendar=Mon..Fri *-*-* 12:00:00 Europe/Moscow
+OnCalendar=Mon..Fri *-*-* 19:00:00 Europe/Moscow
 AccuracySec=1s
 Unit=moex-report.service
 
